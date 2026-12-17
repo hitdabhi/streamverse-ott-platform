@@ -1,0 +1,319 @@
+.content-section {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.movie-swiper {
+  overflow: clip;
+}
+
+.slider-controls {
+  @include flex(center, flex-end);
+  gap: 8px;
+
+  button {
+    @include flex(center, center);
+    width: 40px;
+    height: 40px;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .05);
+    transition: background .25s ease, border-color .25s ease;
+
+    &:hover {
+      border-color: $color-primary;
+      background: rgba(124, 77, 255, .18);
+    }
+  }
+}
+
+.movie-card {
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible .card-media {
+    outline: 2px solid $color-secondary;
+  }
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: $radius-md;
+  background: $color-card;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+  transition: transform .4s $ease, border-color .35s ease, box-shadow .35s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s $ease;
+  }
+
+  &:hover {
+    border-color: rgba(124, 77, 255, .55);
+    box-shadow: 0 20px 45px rgba(124, 77, 255, .18);
+    transform: translateY(-5px);
+
+    img {
+      transform: scale(1.08);
+    }
+
+    .card-gradient,
+    .card-actions {
+      opacity: 1;
+    }
+  }
+}
+
+.card-gradient {
+  @include absolute-cover;
+  background: linear-gradient(180deg, transparent 20%, rgba(8, 10, 18, .8) 100%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.platform-badge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 99px;
+  background: rgba(8, 10, 18, .72);
+  backdrop-filter: blur(8px);
+  font-size: .58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.card-actions {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  @include flex(center, space-between);
+  opacity: 0;
+  transition: opacity .35s ease;
+
+  button {
+    @include flex(center, center);
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #111522;
+    transition: transform .25s ease, background .25s ease;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+
+    &.active {
+      background: $gradient-primary;
+      color: $color-white;
+    }
+  }
+}
+
+.card-info {
+  padding: 12px 2px 0;
+
+  h3 {
+    @include line-clamp(1);
+    font-family: $font-heading;
+    font-size: .96rem;
+  }
+
+  > div {
+    @include flex(center, space-between);
+    margin-top: 4px;
+    color: $color-text;
+    font-size: .68rem;
+  }
+}
+
+.card-rating {
+  @include flex(center, flex-start);
+  gap: 4px;
+  color: #ffd500;
+}
+
+.page-hero {
+  min-height: 390px;
+  @include flex(flex-end, flex-start);
+  padding: 140px max(24px, calc((100vw - 1520px) / 2)) 70px;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 18, .96), rgba(8, 10, 18, .4)),
+    url('https://picsum.photos/seed/streamverse-page/1800/700') center / cover;
+
+  h1 {
+    margin: 8px 0;
+    font-family: $font-heading;
+    font-size: clamp(2.5rem, 5vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -.055em;
+  }
+
+  p {
+    max-width: 620px;
+    color: $color-text;
+  }
+}
+
+.live-hero {
+  background:
+    linear-gradient(90deg, rgba(8, 10, 18, .96), rgba(8, 10, 18, .35)),
+    url('https://picsum.photos/seed/live-tv/1800/700') center / cover;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b75;
+  box-shadow: 0 0 0 5px rgba(255, 59, 117, .13);
+  animation: pulse 1.7s infinite;
+}
+
+.filter-row {
+  @include flex(center, flex-start);
+  gap: 10px;
+  padding: 8px 0 30px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: 0 0 auto;
+    padding: 9px 16px;
+    border: 1px solid $color-border;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .035);
+    color: $color-text;
+    font-size: .76rem;
+    font-weight: 700;
+    transition: all .25s ease;
+
+    &:hover,
+    &.active {
+      border-color: rgba(124, 77, 255, .55);
+      background: rgba(124, 77, 255, .16);
+      color: $color-white;
+    }
+  }
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 28px 18px;
+}
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.channel-card {
+  position: relative;
+  @include flex(center, flex-start);
+  gap: 18px;
+  min-height: 145px;
+  padding: 22px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .025));
+  transition: transform .3s ease, border-color .3s ease;
+
+  &:hover {
+    border-color: rgba(0, 212, 255, .45);
+    transform: translateY(-4px);
+  }
+}
+
+.channel-logo {
+  @include flex(center, center);
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: var(--channel-color);
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--channel-color) 30%, transparent);
+}
+
+.live-label {
+  color: #ff3b75;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+
+  i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.channel-card h3 {
+  margin: 3px 0 2px;
+  font-family: $font-heading;
+  font-size: 1rem;
+}
+
+.channel-card p,
+.channel-card small {
+  color: $color-text;
+  font-size: .75rem;
+}
+
+.channel-play {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  @include flex(center, center);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: $gradient-primary;
+}
+
+.empty-watchlist {
+  grid-column: 1 / -1;
+  @include flex(center, center, column);
+  min-height: 400px;
+  padding: 40px;
+  border: 1px dashed $color-border;
+  border-radius: $radius-lg;
+  text-align: center;
+
+  > i {
+    color: $color-primary;
+    font-size: 3rem;
+  }
+
+  h2 {
+    margin: 16px 0 6px;
+    font-family: $font-heading;
+  }
+
+  p {
+    margin-bottom: 22px;
+    color: $color-text;
+  }
+}

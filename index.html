@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STREAMVERSE - premium OTT streaming discovery experience">
+  <title>STREAMVERSE | Discover Entertainment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <div id="app-header"></div>
+  <main>
+    <section id="hero" class="hero" aria-label="Featured entertainment"></section>
+    <section class="section-shell section-platforms" data-aos="fade-up">
+      <div class="section-heading">
+        <div><span class="eyebrow">One universe. Every platform.</span><h2>Explore OTT Platforms</h2></div>
+        <button type="button" class="text-button" id="clear-platform-filter">View all <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div id="platform-carousel" class="swiper platform-swiper"><div class="swiper-wrapper"></div></div>
+    </section>
+    <div id="home-sections"></div>
+  </main>
+  <div id="app-footer"></div>
+  <div id="search-overlay"></div>
+  <div id="details-modal"></div>
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/movies.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/search.js" defer></script>
+  <script src="assets/js/watchlist.js" defer></script>
+  <script src="assets/js/slider.js" defer></script>
+</body>
+</html>

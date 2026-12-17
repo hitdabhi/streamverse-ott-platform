@@ -1,0 +1,14 @@
+{
+  "name": "streamverse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium OTT streaming frontend portfolio project",
+  "scripts": {
+    "sass": "sass assets/scss/style.scss assets/css/style.css --style=expanded",
+    "sass:watch": "sass --watch assets/scss/style.scss assets/css/style.css --style=expanded",
+    "sass:min": "sass assets/scss/style.scss assets/css/style.css --style=compressed"
+  },
+  "devDependencies": {
+    "sass": "^1.83.4"
+  }
+}

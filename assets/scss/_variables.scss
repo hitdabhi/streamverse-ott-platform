@@ -1,0 +1,18 @@
+$color-bg: #080a12;
+$color-bg-soft: #111522;
+$color-card: #171d2c;
+$color-primary: #7c4dff;
+$color-secondary: #00d4ff;
+$color-white: #ffffff;
+$color-text: #a5a9b8;
+$color-border: rgba(255, 255, 255, 0.1);
+$gradient-primary: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+$gradient-dark: linear-gradient(180deg, rgba(8, 10, 18, 0) 0%, $color-bg 100%);
+$font-heading: 'Montserrat', sans-serif;
+$font-body: 'Manrope', sans-serif;
+$header-height: 82px;
+$radius-sm: 10px;
+$radius-md: 18px;
+$radius-lg: 28px;
+$shadow-glow: 0 20px 60px rgba(124, 77, 255, 0.22);
+$ease: cubic-bezier(.22, 1, .36, 1);

@@ -1,0 +1,290 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  height: $header-height;
+  @include flex(center, space-between);
+  padding: 0 max(24px, calc((100vw - 1520px) / 2));
+  border-bottom: 1px solid transparent;
+  transition: background .35s ease, border-color .35s ease, height .35s ease;
+
+  &.scrolled {
+    height: 72px;
+    @include glass(22px);
+    border-bottom-color: $color-border;
+  }
+}
+
+.brand {
+  @include flex(center, flex-start);
+  gap: 10px;
+  flex-shrink: 0;
+  font-family: $font-heading;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+
+  > span:last-child > span {
+    @include text-gradient;
+  }
+}
+
+.brand-mark {
+  @include flex(center, center);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: $gradient-primary;
+  box-shadow: 0 8px 24px rgba(124, 77, 255, .28);
+  font-size: 1.15rem;
+}
+
+.desktop-nav {
+  @include flex(center, center);
+  gap: clamp(16px, 2vw, 34px);
+
+  a {
+    position: relative;
+    color: rgba(255, 255, 255, .72);
+    font-size: .82rem;
+    font-weight: 700;
+    transition: color .25s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: $gradient-primary;
+      transform: translateX(-50%);
+      transition: width .25s ease;
+    }
+
+    &:hover,
+    &.active {
+      color: $color-white;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.header-actions {
+  @include flex(center, flex-end);
+  gap: 8px;
+}
+
+.icon-button,
+.profile-button,
+.menu-toggle {
+  @include flex(center, center);
+  background: transparent;
+}
+
+.icon-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, .82);
+  transition: background .25s ease, color .25s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, .1);
+    color: $color-secondary;
+  }
+}
+
+.count-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  @include flex(center, center);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border: 2px solid $color-bg;
+  border-radius: 99px;
+  background: $color-primary;
+  font-size: .59rem;
+  font-weight: 800;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b75;
+}
+
+.profile-wrap {
+  position: relative;
+}
+
+.profile-button {
+  gap: 7px;
+  padding: 5px 8px 5px 5px;
+  border: 1px solid $color-border;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .07);
+
+  > span {
+    @include flex(center, center);
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: $gradient-primary;
+    font-size: .69rem;
+    font-weight: 800;
+  }
+
+  i {
+    color: $color-text;
+    font-size: .62rem;
+  }
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 220px;
+  padding: 10px;
+  border: 1px solid $color-border;
+  border-radius: 16px;
+  background: rgba(17, 21, 34, .97);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: all .25s ease;
+
+  &.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  a,
+  button {
+    @include flex(center, flex-start);
+    gap: 11px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    background: transparent;
+    color: $color-text;
+    font-size: .82rem;
+    text-align: left;
+    transition: background .2s ease, color .2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, .07);
+      color: $color-white;
+    }
+  }
+}
+
+.profile-summary {
+  padding: 8px 10px 12px;
+  border-bottom: 1px solid $color-border;
+  margin-bottom: 6px;
+
+  span {
+    display: block;
+    font-weight: 800;
+  }
+
+  small {
+    color: $color-text;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    width: 21px;
+    height: 2px;
+    background: $color-white;
+  }
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 80;
+  width: min(86vw, 370px);
+  height: 100dvh;
+  padding: 24px;
+  background: #0e111b;
+  box-shadow: -30px 0 60px rgba(0, 0, 0, .5);
+  transform: translateX(105%);
+  transition: transform .35s $ease;
+
+  nav {
+    @include flex(flex-start, flex-start, column);
+    gap: 8px;
+    margin-top: 32px;
+
+    a {
+      width: 100%;
+      padding: 13px 12px;
+      border-radius: 10px;
+      color: $color-text;
+      font-weight: 700;
+
+      &:hover {
+        background: rgba(255, 255, 255, .07);
+        color: $color-white;
+      }
+    }
+  }
+}
+
+.drawer-top {
+  @include flex(center, space-between);
+
+  button {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .07);
+  }
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, .55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.menu-open {
+  .mobile-drawer {
+    transform: none;
+  }
+
+  .drawer-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

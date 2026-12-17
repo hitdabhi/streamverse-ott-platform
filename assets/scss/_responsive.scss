@@ -1,0 +1,318 @@
+@media (max-width: 1366px) {
+  .desktop-nav {
+    gap: 20px;
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 690px;
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    min-height: 660px;
+  }
+
+  .hero-content {
+    top: 55%;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(8, 10, 18, .96), rgba(8, 10, 18, .48)),
+      linear-gradient(180deg, rgba(8, 10, 18, .3), transparent 40%, #080a12 100%);
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .channel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .video-player {
+    padding: 18px;
+  }
+
+  .video-player-top {
+    align-items: flex-start;
+  }
+
+  .video-player-note {
+    text-align: center;
+  }
+
+  .modal-hero {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 767px) {
+  $header-height: 72px;
+
+  .site-header {
+    height: $header-height;
+    padding: 0 18px;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .profile-button,
+  .notification-button {
+    display: none;
+  }
+
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-content {
+    left: 24px;
+    top: auto;
+    bottom: 120px;
+    width: calc(100% - 48px);
+    transform: none;
+
+    h1 {
+      font-size: clamp(2.7rem, 13vw, 4.4rem);
+    }
+  }
+
+  .hero-controls {
+    right: 24px;
+    bottom: 48px;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 18, .15), rgba(8, 10, 18, .28) 30%, rgba(8, 10, 18, .95) 78%, #080a12 100%);
+  }
+
+  .section-shell {
+    width: calc(100% - 36px);
+  }
+
+  .section-heading {
+    align-items: flex-end;
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .page-hero {
+    min-height: 340px;
+    padding: 120px 24px 55px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .details-modal {
+    max-height: calc(100dvh - 24px);
+    border-radius: 20px;
+  }
+
+  .modal-hero {
+    min-height: 390px;
+  }
+
+  .modal-title {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .modal-body {
+    padding: 28px 24px 34px;
+  }
+
+  .modal-buttons {
+    align-items: stretch;
+  }
+
+  .modal-buttons button {
+    flex: 1 1 140px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .brand {
+    font-size: .91rem;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .icon-button {
+    width: 37px;
+    height: 37px;
+  }
+
+  .hero {
+    min-height: 670px;
+  }
+
+  .hero-content {
+    bottom: 112px;
+
+    p {
+      @include line-clamp(3);
+    }
+  }
+
+  .hero-meta {
+    gap: 8px;
+  }
+
+  .hero-buttons {
+    gap: 8px;
+  }
+
+  .hero-buttons .primary-button,
+  .hero-buttons .secondary-button {
+    min-height: 44px;
+    padding: 0 15px;
+  }
+
+  .hero-buttons .secondary-button {
+    display: none;
+  }
+
+  .hero-controls {
+    bottom: 40px;
+  }
+
+  .section-shell {
+    width: calc(100% - 28px);
+    padding: 34px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
+
+    h2 {
+      font-size: 1.45rem;
+    }
+  }
+
+  .text-button {
+    display: none;
+  }
+
+  .platform-card {
+    min-height: 138px;
+  }
+
+  .content-grid {
+    gap: 22px 10px;
+  }
+
+  .card-info h3 {
+    font-size: .83rem;
+  }
+
+  .card-info > div {
+    font-size: .62rem;
+  }
+
+  .channel-card {
+    padding: 17px;
+  }
+
+  .channel-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .search-overlay {
+    padding: 20px 18px;
+  }
+
+  .search-box {
+    margin-top: 45px;
+  }
+
+  .search-box input {
+    padding: 14px 10px;
+  }
+
+  .toast {
+    right: 14px;
+    bottom: 75px;
+    left: 14px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-content {
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .hero-content h1 {
+    font-size: 2.65rem;
+  }
+
+  .hero-meta span:nth-child(3) {
+    display: none;
+  }
+
+  .section-shell {
+    width: calc(100% - 24px);
+  }
+
+  .content-grid {
+    gap: 20px 8px;
+  }
+
+  .platform-badge {
+    font-size: .52rem;
+  }
+}
